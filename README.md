@@ -14,7 +14,7 @@ Dockerized personal cloud, media, and automation server running on Debian Trixie
 | **n8n** | Workflow automation & webhooks | [https://n8n.munzcloud.site](https://n8n.munzcloud.site) | `5678` |
 | **VS Code Server** | Browser-based IDE (code-server) | [https://code.munzcloud.site](https://code.munzcloud.site) | `8443` |
 | **Portainer** | Docker container management UI | [https://portainer.munzcloud.site](https://portainer.munzcloud.site) | `9000` |
-| **SSH** | Remote shell via Cloudflare Access | ssh.munzcloud.site | `22` |
+| **SSH** | Remote shell via Cloudflare Access | `ssh.munzcloud.site` | `22` |
 | **Nginx Proxy Manager** | Local reverse proxy (LAN only) | [http://192.168.100.60:81](http://192.168.100.60:81) | `80/81/443` |
 
 ## Networking & Security
