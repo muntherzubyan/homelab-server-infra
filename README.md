@@ -13,9 +13,9 @@ Dockerized personal cloud, media, and automation server running on Debian Trixie
 | **Slskd** | Soulseek client for FLAC audio | [slskd.munzcloud.site](https://slskd.munzcloud.site) | `5030` |
 | **n8n** | Workflow automation & webhooks | [n8n.munzcloud.site](https://n8n.munzcloud.site) | `5678` |
 | **VS Code Server** | Browser-based IDE (code-server) | [code.munzcloud.site](https://code.munzcloud.site) | `8443` |
-| **Portainer** | Docker container management UI | `[portainer.munzcloud.site](https://portainer.munzcloud.site) | `9000` |
+| **Portainer** | Docker container management UI | [portainer.munzcloud.site](https://portainer.munzcloud.site) | `9000` |
 | **SSH** | Remote shell via Cloudflare Access | `ssh.munzcloud.site` | `22` |
-| **Nginx Proxy Manager** | Local reverse proxy (LAN only) | `[192.168.100.60:81]`(http://192.168.100.60:81) | `80/81/443` |
+| **Nginx Proxy Manager** | Local reverse proxy (LAN only) | [192.168.100.60:81](http://192.168.100.60:81) | `80/81/443` |
 
 ## Networking & Security
 - **Zero Open Router Ports:** Bypasses residential ISP port 80/443 blocks using an outbound `cloudflared` systemd service.
