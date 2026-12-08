@@ -26,3 +26,6 @@ Dockerized personal cloud, media, and automation server running on Debian Trixie
 1. Copy `.env.example` to `.env` and populate strong passwords and keys.
 2. Deploy containers: `docker compose up -d`
 3. Configure `/etc/cloudflared/config.yml` from `cloudflared/config.example.yml` and enable the service: `sudo systemctl enable --now cloudflared`
+
+## Notes
+**Built with AI ("Vibe Coded"):** This entire infrastructure stack—from initial Debian server provisioning and Docker Compose orchestration to Cloudflare Tunnel ingress routing and troubleshooting—was designed, debugged, and documented iteratively through AI-assisted workflows.
