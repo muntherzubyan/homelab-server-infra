@@ -6,14 +6,14 @@ Dockerized personal cloud, media, and automation server running on Debian Trixie
 
 | Service | Purpose | Public Subdomain | Internal Port |
 | :--- | :--- | :--- | :--- |
-| **Nextcloud** | File sync & cloud drive | `[nextcloud.munzcloud.site]`(https://nextcloud.munzcloud.site) | `8080` |
-| **Immich** | Automated mobile photo/video backup | `[immich.munzcloud.site]`(https://immich.munzcloud.site) | `2283` |
-| **Jellyfin** | Self-hosted media streaming server | `[jellyfin.munzcloud.site]`(https://jellyfin.munzcloud.site) | `8096` |
-| **AIOStreams** | Stremio addon aggregator | `[stream.munzcloud.site]`(https://stream.munzcloud.site) | `3000` |
-| **Slskd** | Soulseek client for FLAC audio | `[slskd.munzcloud.site]`(https://slskd.munzcloud.site) | `5030` |
-| **n8n** | Workflow automation & webhooks | `[n8n.munzcloud.site]`(https://n8n.munzcloud.site) | `5678` |
-| **VS Code Server** | Browser-based IDE (code-server) | `[code.munzcloud.site]`(https://code.munzcloud.site) | `8443` |
-| **Portainer** | Docker container management UI | `[portainer.munzcloud.site]`(https://portainer.munzcloud.site) | `9000` |
+| **Nextcloud** | File sync & cloud drive | [nextcloud.munzcloud.site](https://nextcloud.munzcloud.site) | `8080` |
+| **Immich** | Automated mobile photo/video backup | [immich.munzcloud.site](https://immich.munzcloud.site) | `2283` |
+| **Jellyfin** | Self-hosted media streaming server | [jellyfin.munzcloud.site](https://jellyfin.munzcloud.site) | `8096` |
+| **AIOStreams** | Stremio addon aggregator | [stream.munzcloud.site](https://stream.munzcloud.site) | `3000` |
+| **Slskd** | Soulseek client for FLAC audio | [slskd.munzcloud.site](https://slskd.munzcloud.site) | `5030` |
+| **n8n** | Workflow automation & webhooks | [n8n.munzcloud.site](https://n8n.munzcloud.site) | `5678` |
+| **VS Code Server** | Browser-based IDE (code-server) | [code.munzcloud.site](https://code.munzcloud.site) | `8443` |
+| **Portainer** | Docker container management UI | `[portainer.munzcloud.site](https://portainer.munzcloud.site) | `9000` |
 | **SSH** | Remote shell via Cloudflare Access | `ssh.munzcloud.site` | `22` |
 | **Nginx Proxy Manager** | Local reverse proxy (LAN only) | `[192.168.100.60:81]`(http://192.168.100.60:81) | `80/81/443` |
 
