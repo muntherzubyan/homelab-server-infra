@@ -6,16 +6,16 @@ Dockerized personal cloud, media, and automation server running on Debian Trixie
 
 | Service | Purpose | Public Subdomain | Internal Port |
 | :--- | :--- | :--- | :--- |
-| **Nextcloud** | File sync & cloud drive | `[https://nextcloud.munzcloud.site](https://nextcloud.munzcloud.site)` | `8080` |
-| **Immich** | Automated mobile photo/video backup | `[https://immich.munzcloud.site](https://immich.munzcloud.site)` | `2283` |
-| **Jellyfin** | Self-hosted media streaming server | `[https://jellyfin.munzcloud.site](https://jellyfin.munzcloud.site)` | `8096` |
-| **AIOStreams** | Stremio addon aggregator | `[https://stream.munzcloud.site](https://stream.munzcloud.site)` | `3000` |
-| **Slskd** | Soulseek client for FLAC audio | `[https://slskd.munzcloud.site](https://slskd.munzcloud.site)` | `5030` |
-| **n8n** | Workflow automation & webhooks | `[https://n8n.munzcloud.site](https://n8n.munzcloud.site)` | `5678` |
-| **VS Code Server** | Browser-based IDE (`code-server`) | `[https://code.munzcloud.site](https://code.munzcloud.site)` | `8443` |
-| **Portainer** | Docker container management UI | `[https://portainer.munzcloud.site](https://portainer.munzcloud.site)` | `9000` |
-| **SSH** | Remote shell via Cloudflare Access | `ssh.munzcloud.site` | `22` |
-| **Nginx Proxy Manager** | Local reverse proxy (LAN only) | `[http://192.168.100.60:81](http://192.168.100.60:81)` | `80/81/443` |
+| **Nextcloud** | File sync & cloud drive | [https://nextcloud.munzcloud.site](https://nextcloud.munzcloud.site) | `8080` |
+| **Immich** | Automated mobile photo/video backup | [https://immich.munzcloud.site](https://immich.munzcloud.site) | `2283` |
+| **Jellyfin** | Self-hosted media streaming server | [https://jellyfin.munzcloud.site](https://jellyfin.munzcloud.site) | `8096` |
+| **AIOStreams** | Stremio addon aggregator | [https://stream.munzcloud.site](https://stream.munzcloud.site) | `3000` |
+| **Slskd** | Soulseek client for FLAC audio | [https://slskd.munzcloud.site](https://slskd.munzcloud.site) | `5030` |
+| **n8n** | Workflow automation & webhooks | [https://n8n.munzcloud.site](https://n8n.munzcloud.site) | `5678` |
+| **VS Code Server** | Browser-based IDE (code-server) | [https://code.munzcloud.site](https://code.munzcloud.site) | `8443` |
+| **Portainer** | Docker container management UI | [https://portainer.munzcloud.site](https://portainer.munzcloud.site) | `9000` |
+| **SSH** | Remote shell via Cloudflare Access | ssh.munzcloud.site | `22` |
+| **Nginx Proxy Manager** | Local reverse proxy (LAN only) | [http://192.168.100.60:81](http://192.168.100.60:81) | `80/81/443` |
 
 ## Networking & Security
 - **Zero Open Router Ports:** Bypasses residential ISP port 80/443 blocks using an outbound `cloudflared` systemd service.
