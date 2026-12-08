@@ -1,0 +1,23 @@
+tunnel: munzcloud
+credentials-file: /etc/cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: n8n.munzcloud.site
+    service: http://localhost:5678
+  - hostname: immich.munzcloud.site
+    service: http://localhost:2283
+  - hostname: nextcloud.munzcloud.site
+    service: http://localhost:8080
+  - hostname: portainer.munzcloud.site
+    service: http://localhost:9000
+  - hostname: code.munzcloud.site
+    service: http://localhost:8443
+  - hostname: jellyfin.munzcloud.site
+    service: http://localhost:8096
+  - hostname: stream.munzcloud.site
+    service: http://localhost:3000
+  - hostname: slskd.munzcloud.site
+    service: http://localhost:5030
+  - hostname: ssh.munzcloud.site
+    service: ssh://localhost:22
+  - service: http_status:404

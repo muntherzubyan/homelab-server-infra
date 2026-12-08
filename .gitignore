@@ -1,0 +1,8 @@
+.env
+*.env
+*.pem
+*.crt
+*.key
+*.json
+*.tar.gz
+last-ip.txt

@@ -1,0 +1,173 @@
+services:
+  nginx:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+      - "81:81"
+    volumes:
+      - nginx_data:/data
+      - nginx_letsencrypt:/etc/letsencrypt
+
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: always
+    ports:
+      - "9000:9000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+  nextcloud:
+    image: nextcloud
+    container_name: nextcloud
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - nextcloud_data:/var/www/html
+    environment:
+      - POSTGRES_HOST=nextcloud_db
+      - POSTGRES_DB=nextcloud
+      - POSTGRES_USER=nextcloud
+      - POSTGRES_PASSWORD=${NEXTCLOUD_DB_PASSWORD}
+      - NEXTCLOUD_ADMIN_USER=${NEXTCLOUD_ADMIN_USER}
+      - NEXTCLOUD_ADMIN_PASSWORD=${NEXTCLOUD_ADMIN_PASSWORD}
+    depends_on:
+      - nextcloud_db
+
+  nextcloud_db:
+    image: postgres:15
+    container_name: nextcloud_db
+    restart: always
+    volumes:
+      - nextcloud_db_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=nextcloud
+      - POSTGRES_USER=nextcloud
+      - POSTGRES_PASSWORD=${NEXTCLOUD_DB_PASSWORD}
+
+  immich_server:
+    image: ghcr.io/immich-app/immich-server:release
+    container_name: immich_server
+    restart: always
+    ports:
+      - "2283:2283"
+    volumes:
+      - immich_photos:/usr/src/app/upload
+    environment:
+      - DB_HOSTNAME=immich_db
+      - DB_DATABASE_NAME=immich
+      - DB_USERNAME=immich
+      - DB_PASSWORD=${IMMICH_DB_PASSWORD}
+      - REDIS_HOSTNAME=immich_redis
+    depends_on:
+      - immich_db
+      - immich_redis
+
+  immich_db:
+    image: tensorchord/pgvecto-rs:pg14-v0.2.0
+    container_name: immich_db
+    restart: always
+    volumes:
+      - immich_db_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_DB=immich
+      - POSTGRES_USER=immich
+      - POSTGRES_PASSWORD=${IMMICH_DB_PASSWORD}
+
+  immich_redis:
+    image: redis:6
+    container_name: immich_redis
+    restart: always
+
+  vscode:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: vscode
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - vscode_data:/config
+      - ~/projects:/home/coder/projects
+      - ~/cloud:/home/coder/cloud
+      - ~/.local/lib:/home/coder/lib
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Amman
+      - PASSWORD=${VSCODE_PASSWORD}
+      - SUDO_PASSWORD=${VSCODE_SUDO_PASSWORD}
+
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: always
+    ports:
+      - "8096:8096"
+    volumes:
+      - jellyfin_config:/config
+      - jellyfin_cache:/cache
+      - ~/media:/media
+    environment:
+      - TZ=Asia/Amman
+
+  aiostreams:
+    image: ghcr.io/viren070/aiostreams:latest
+    container_name: aiostreams
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - aiostreams_data:/app/data
+    environment:
+      - SECRET_KEY=${AIOSTREAMS_SECRET_KEY}
+      - BASE_URL=${AIOSTREAMS_BASE_URL}
+
+  slskd:
+    image: slskd/slskd:latest
+    container_name: slskd
+    restart: unless-stopped
+    ports:
+      - "5030:5030"
+      - "5031:5031"
+      - "50300:50300"
+    volumes:
+      - slskd_data:/app
+      - ~/music:/music
+      - ~/music/downloads:/downloads
+    environment:
+      - SLSKD_REMOTE_CONFIGURATION=true
+      - SLSKD_SLSK_USERNAME=${SLSKD_USERNAME}
+      - SLSKD_SLSK_PASSWORD=${SLSKD_PASSWORD}
+      - SLSKD_DOWNLOADS_DIR=/downloads
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    restart: always
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+    environment:
+      - WEBHOOK_URL=${N8N_WEBHOOK_URL}
+      - NODE_ENV=production
+
+volumes:
+  nextcloud_data:
+  nextcloud_db_data:
+  immich_photos:
+  immich_db_data:
+  nginx_data:
+  nginx_letsencrypt:
+  portainer_data:
+  vscode_data:
+  jellyfin_config:
+  jellyfin_cache:
+  aiostreams_data:
+  slskd_data:
+  n8n_data:
